@@ -1,0 +1,79 @@
+<main class="page">
+  <section class="grid-view">
+    <div class="section-header">
+      <h1>Gestión de estudiantes</h1>
+      <button type="button" (click)="sortStudents()">Ordenar por nombre</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nombre</th>
+            <th>Activo</th>
+            <th>Descripción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let student of students">
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.active ? 'Sí' : 'No' }}</td>
+            <td>{{ student.description }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="available">
+    <h2>DISPONIBLES</h2>
+    <ul class="list-box">
+      <li *ngFor="let student of availableStudents" (dblclick)="addToSelected(student)">
+        {{ student.name }}
+      </li>
+    </ul>
+  </section>
+
+  <section class="selected">
+    <h2>SELECCIONADOS</h2>
+    <select [(ngModel)]="selectedStudentId" size="8">
+      <option *ngFor="let student of selectedStudents" [value]="student.id">
+        {{ student.name }}
+      </option>
+    </select>
+  </section>
+
+  <section class="description">
+    <h2>Descripción</h2>
+    <textarea readonly [value]="selectedStudent?.description ?? ''"></textarea>
+  </section>
+
+  <section class="form-section">
+    <h2>Agregar alumno</h2>
+
+    <form [formGroup]="studentForm" (ngSubmit)="submit()">
+      <label>
+        Nombre
+        <input type="text" formControlName="name" />
+      </label>
+
+      <label>
+        Descripción
+        <textarea formControlName="description"></textarea>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="active" />
+        Activo
+      </label>
+
+      <button type="submit">Guardar</button>
+    </form>
+
+    <ul class="errors" *ngIf="errors.length > 0">
+      <li *ngFor="let error of errors">{{ error }}</li>
+    </ul>
+  </section>
+</main>

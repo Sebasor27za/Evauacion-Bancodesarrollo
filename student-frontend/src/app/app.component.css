@@ -1,0 +1,206 @@
+:host {
+  color: #172033;
+  display: block;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  background: #f3f6fb;
+  display: grid;
+  gap: 18px;
+  grid-template-areas:
+    "grid grid form"
+    "available selected form"
+    "description description form";
+  grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr) minmax(280px, 360px);
+  min-height: 100vh;
+  padding: 24px;
+}
+
+section {
+  background: #ffffff;
+  border: 1px solid #d7deea;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  background: #1d4ed8;
+  border: 0;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+.grid-view {
+  grid-area: grid;
+  min-width: 0;
+}
+
+.section-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 680px;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5eaf2;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eef3fb;
+  font-weight: 700;
+}
+
+.available {
+  grid-area: available;
+}
+
+.selected {
+  grid-area: selected;
+}
+
+.description {
+  grid-area: description;
+}
+
+.form-section {
+  grid-area: form;
+}
+
+.list-box,
+select,
+textarea,
+input[type="text"] {
+  border: 1px solid #bfcbda;
+  border-radius: 6px;
+  box-sizing: border-box;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.list-box {
+  list-style: none;
+  min-height: 220px;
+  padding: 6px;
+}
+
+.list-box li {
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 9px 10px;
+}
+
+.list-box li:hover {
+  background: #eaf1ff;
+}
+
+select {
+  min-height: 234px;
+  padding: 6px;
+}
+
+.description textarea {
+  min-height: 120px;
+  padding: 10px;
+  resize: vertical;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+input[type="text"],
+form textarea {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.checkbox {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+}
+
+.errors {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 6px;
+  color: #9f1239;
+  margin: 16px 0 0;
+  padding: 12px 12px 12px 28px;
+}
+
+@media (max-width: 900px) {
+  .page {
+    grid-template-areas:
+      "grid"
+      "available"
+      "selected"
+      "description"
+      "form";
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .section-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

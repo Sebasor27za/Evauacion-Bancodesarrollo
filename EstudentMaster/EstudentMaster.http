@@ -1,0 +1,17 @@
+@EstudentMaster_HostAddress = http://localhost:5062
+
+GET {{EstudentMaster_HostAddress}}/students
+Accept: application/json
+
+###
+
+POST {{EstudentMaster_HostAddress}}/students
+Content-Type: application/json
+
+{
+  "name": "Sebastian",
+  "description": "Estudiante activo",
+  "active": true
+}
+
+###

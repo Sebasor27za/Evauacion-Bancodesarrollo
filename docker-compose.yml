@@ -1,0 +1,24 @@
+services:
+  estudentmaster:
+    build:
+      context: ./EstudentMaster
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Data Source=/app/data/estudentmaster.db
+    volumes:
+      - estudentmaster-data:/app/data
+
+  student-frontend:
+    build:
+      context: ./student-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      - estudentmaster
+
+volumes:
+  estudentmaster-data:
